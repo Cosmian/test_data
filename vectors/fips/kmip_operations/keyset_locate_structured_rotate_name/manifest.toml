@@ -60,7 +60,8 @@ operation = "Locate"
 request = "step07_locate_type_only.json"
 assert_success = true
 # KMIP 2.1 §6.1.28: a filter may omit Rotate Name Value; every named key matches. Other vectors
-# share the server, so only membership is asserted.
+# share the server, so only membership is asserted. The ObjectType in the request is what lets
+# Redis-findex (no index entry for a type-only filter) answer.
 [steps.assert_any_field]
 UniqueIdentifier = "{{key_id}}"
 [steps.assert_none_field]
