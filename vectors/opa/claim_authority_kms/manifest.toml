@@ -1,0 +1,23 @@
+name = "OPA claim authority: trusted and untrusted KMS claims"
+description = "A mapped officer can create a key, while an unmapped role is rejected before authorization."
+requires_env = ["KMS_F053_URL", "KMS_F053_OFFICER", "KMS_F053_UNKNOWN"]
+backends = ["sqlite"]
+
+[identities.owner]
+access_token_env = "KMS_F053_OFFICER"
+
+[identities.unmapped]
+access_token_env = "KMS_F053_UNKNOWN"
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+identity = "owner"
+assert_success = true
+
+[[steps]]
+operation = "RawHttp"
+request = "step2_create_http.json"
+identity = "unmapped"
+assert_success = false
+assert_http_status = 401

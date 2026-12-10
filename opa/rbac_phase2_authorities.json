@@ -1,0 +1,16 @@
+{
+  "kms_claim_authorities": [
+    {
+      "source": "jwt:https://keycloak.localhost:8443/realms/kms",
+      "global_roles": ["SuperAdmin"],
+      "domain_roles": [
+        {"role": "DomainAdmin", "domain": "acme.com"},
+        {"role": "CryptoOfficer", "domain": "acme.com"},
+        {"role": "Auditor", "domain": "acme.com"},
+        {"role": "User", "domain": "acme.com"},
+        {"role": "DomainAdmin", "domain": "other.com"},
+        {"role": "CryptoOfficer", "domain": "other.com"}
+      ]
+    }
+  ]
+}

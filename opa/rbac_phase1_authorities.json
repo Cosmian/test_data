@@ -1,0 +1,19 @@
+{
+  "kms_claim_authorities": [
+    {
+      "source": "jwt:phase1-domain",
+      "global_roles": ["SuperAdmin"],
+      "domain_roles": [
+        {"role": "DomainAdmin", "domain": "acme.com"},
+        {"role": "CryptoOfficer", "domain": "acme.com"},
+        {"role": "Auditor", "domain": "acme.com"},
+        {"role": "User", "domain": "acme.com"}
+      ]
+    },
+    {
+      "source": "jwt:phase1-domainless",
+      "global_roles": ["SuperAdmin", "DomainAdmin", "CryptoOfficer", "User"],
+      "domain_roles": []
+    }
+  ]
+}

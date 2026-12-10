@@ -1,0 +1,20 @@
+name = "OPA: ceremony candidate denied Create without an OPA role"
+description = """
+The mTLS identity is listed in the complete Crypto Officer ceremony fixture,
+but the ceremony has not completed and the caller has no JWT roles or domain.
+OPA exclusive mode denies Create; candidate status does not bypass OPA.
+"""
+requires_env = ["KMS_OPA_URL"]
+backends = ["sqlite"]
+
+[identities.candidate]
+client_cert = "test_data/certificates/client_server/owner/owner.client.acme.com.crt"
+client_key  = "test_data/certificates/client_server/owner/owner.client.acme.com.key"
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+identity = "candidate"
+assert_success = false
+assert_error_reason = "Permission_Denied"
+assert_error_contains = "access-right"

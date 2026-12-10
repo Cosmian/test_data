@@ -1,0 +1,22 @@
+name = "OPA Mode 3 (Enforcing): native KMS CO cert user denied Create without an OPA role"
+description = """
+OPA enforcing mode. A client authenticated via mTLS (cert CN = owner.client@acme.com)
+IS listed as a native KMS Crypto Officer in `[roles] crypto_officer_users`, but
+has no JWT roles or domain claim. The active OPA policy therefore denies Create
+in enforcing mode too; native KMS role membership does not bypass OPA.
+"""
+requires_env = ["KMS_OPA_URL"]
+backends = ["sqlite"]
+
+# mTLS cert client — configured as native CO, but OPA still denies its role-less request.
+[identities.co_cert]
+client_cert = "test_data/certificates/client_server/owner/owner.client.acme.com.crt"
+client_key  = "test_data/certificates/client_server/owner/owner.client.acme.com.key"
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+identity = "co_cert"
+assert_success = false
+assert_error_reason = "Permission_Denied"
+assert_error_contains = "access-right"

@@ -1,15 +1,13 @@
 name = "OPA Mode 3 (Enforcing): non-owner access denied"
-description = "OPA enforcing mode; owner (mTLS cert) creates AES key; ungranted user (different cert, no roles) is denied Get."
+description = "OPA enforcing mode; CryptoOfficer JWT creates AES key; a user with no roles is denied Get."
 requires_env = ["KMS_OPA_URL"]
 backends = ["sqlite"]
 
 [identities.owner]
-client_cert = "test_data/certificates/client_server/owner/owner.client.acme.com.crt"
-client_key = "test_data/certificates/client_server/owner/owner.client.acme.com.key"
+access_token_env = "KMS_TEST_OPA_OFFICER_JWT"
 
 [identities.user]
-client_cert = "test_data/certificates/client_server/user/user.client.acme.com.crt"
-client_key = "test_data/certificates/client_server/user/user.client.acme.com.key"
+access_token_env = "KMS_TEST_OPA_NO_ROLES_JWT"
 
 [[steps]]
 operation = "Create"

@@ -1,0 +1,14 @@
+name = "OPA claim authority: independent OPA denial"
+description = "A KMS-mapped officer is denied when OPA's independent authority omits the role."
+requires_env = ["KMS_F053_URL", "KMS_F053_OFFICER"]
+backends = ["sqlite"]
+
+[identities.owner]
+access_token_env = "KMS_F053_OFFICER"
+
+[[steps]]
+operation = "RawHttp"
+request = "step1_create_http.json"
+identity = "owner"
+assert_success = false
+assert_http_status = 401

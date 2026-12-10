@@ -4,9 +4,7 @@
 #
 # Authorization model: Mode 3 — Enforcing (OPA + Native KMS)
 #
-#   Every KMIP request must pass TWO authorization gates:
-#     Gate 1 — OPA evaluates kms.rego:  role hierarchy, domain scoping, owner override
-#     Gate 2 — Native KMS: object ownership, per-object grants, HSM admin
+#   OPA decides non-HSM requests; HSM-backed objects also require native HSM authorization.
 #
 # Role hierarchy (defined in test_data/opa/kms.rego):
 #   SuperAdmin    > DomainAdmin > CryptoOfficer > User
@@ -17,8 +15,7 @@
 #        cargo run -p auth_verifier -- \
 #          ../test_data/configs/auth_verifier/kms_opa_rbac.toml
 #
-#   2. OPA running with kms.rego:
-#        docker compose up -d opa
+#   2. OPA running with kms.rego and the separately loaded opa_authorities.json.
 #
 #   3. Provision test users (from the repository root):
 #        REALM_A=acme.com REALM_B=partner.acme.com \
@@ -75,8 +72,7 @@ auth_verifier_accept_invalid_certs = true
 # ---------------------------------------------------------------------------
 # Native KMS Crypto Officers (no split-key ceremony required)
 #
-# These users are trusted at the KMS level and can bypass OPA Gate 1 in
-# enforcing mode.  In exclusive mode, OPA remains the sole authority.
+# Native Crypto Officer status does not bypass OPA in either active mode.
 #
 # Use case: cert-authenticated service accounts (e.g. mTLS operator certs)
 # that need Create/Import access without an OIDC JWT.
@@ -93,14 +89,33 @@ crypto_officer_require_ceremony = false
 # Authorization — Open Policy Agent (Mode 3: enforcing)
 #
 # OPA evaluates test_data/opa/kms.rego on every KMIP operation.
-# In "enforcing" mode OPA is Gate 1; the native KMS grant check is Gate 2.
-# In "exclusive" mode the native KMS check is bypassed entirely.
+# In "enforcing" mode HSM-backed objects additionally require native HSM authorization.
 #
 # Reference: test_data/opa/kms.rego
 # ---------------------------------------------------------------------------
 [opa]
 opa_url  = "http://localhost:8181"
 opa_mode = "enforcing"
+
+# Example-only authority for the paired verifier realms. Load the independently
+# administered OPA data from opa_authorities.json as well.
+[[opa.auth_sources]]
+source = "auth-verifier:https://localhost:8443"
+global_roles = ["SuperAdmin"]
+domain_roles = [
+  { role = "DomainAdmin", domain = "acme.com" },
+  { role = "CryptoOfficer", domain = "acme.com" },
+  { role = "Auditor", domain = "acme.com" },
+  { role = "User", domain = "acme.com" },
+  { role = "DomainAdmin", domain = "partner.acme.com" },
+  { role = "CryptoOfficer", domain = "partner.acme.com" },
+  { role = "Auditor", domain = "partner.acme.com" },
+  { role = "User", domain = "partner.acme.com" },
+  { role = "DomainAdmin", domain = "kms-opa-test" },
+  { role = "CryptoOfficer", domain = "kms-opa-test" },
+  { role = "Auditor", domain = "kms-opa-test" },
+  { role = "User", domain = "kms-opa-test" },
+]
 
 # ---------------------------------------------------------------------------
 # Database

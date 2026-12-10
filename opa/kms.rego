@@ -17,6 +17,9 @@
 #                           object carries no domain); for object-less ops the KMS sends the
 #                           caller's own domain
 #   input.is_owner        — boolean: true when the caller owns the object
+#   input.jwt_source      — validated authentication source, or null
+#   input.spiffe_subject  — validated SPIFFE subject, or null
+#   input.non_jwt         — true only for an authenticated non-JWT principal
 #
 # Role names (defined in the auth server's realm configuration, carried in JWT):
 #   SuperAdmin    — unrestricted, cross-domain (JWT-granted by auth admin)
@@ -42,10 +45,162 @@ import rego.v1
 # ---------------------------------------------------------------------------
 default allow := false
 
+# Claim authorities are supplied separately as `data.kms_claim_authorities`.
+# JWT claims are usable only when the authenticated source and exact SVID
+# subject match one configured record and every asserted privilege is covered.
+trusted_principal if {
+    input.non_jwt == true
+    input.jwt_source == null
+    input.spiffe_subject == null
+    count(input.roles) == 0
+    input.user_domain == ""
+}
+
+trusted_principal if {
+    input.non_jwt == false
+    is_string(input.jwt_source)
+    input.jwt_source != ""
+    binding := data.kms_claim_authorities[_]
+    valid_binding(binding)
+    binding.source == input.jwt_source
+    object.get(binding, "spiffe_subject", null) == input.spiffe_subject
+    allowed_domain(binding)
+    count(input.roles) == count({role | role := input.roles[_]})
+    every role in input.roles {
+        valid_name(role)
+        allowed_role(binding, role)
+    }
+}
+
+valid_name(value) if {
+    is_string(value)
+    value != ""
+    value == trim_space(value)
+}
+
+valid_subject(subject) if {
+    subject == null
+}
+
+valid_subject(subject) if {
+    valid_name(subject)
+    regex.match(`^spiffe://[^/*]+(/.*)?$`, subject)
+}
+
+valid_binding(binding) if {
+    is_object(binding)
+    valid_name(binding.source)
+    valid_subject(object.get(binding, "spiffe_subject", null))
+    global_roles := object.get(binding, "global_roles", [])
+    domain_roles := object.get(binding, "domain_roles", [])
+    is_array(global_roles)
+    is_array(domain_roles)
+    every role in global_roles {
+        valid_name(role)
+    }
+    every grant in domain_roles {
+        is_object(grant)
+        valid_name(grant.role)
+        grant.role != "SuperAdmin"
+        valid_name(grant.domain)
+    }
+}
+
+allowed_domain(_) if {
+    input.user_domain == ""
+}
+
+allowed_domain(binding) if {
+    some grant in object.get(binding, "domain_roles", [])
+    grant.domain == input.user_domain
+}
+
+allowed_role(binding, role) if {
+    role in object.get(binding, "global_roles", [])
+}
+
+allowed_role(binding, role) if {
+    role != "SuperAdmin"
+    some grant in object.get(binding, "domain_roles", [])
+    grant.role == role
+    grant.domain == input.user_domain
+    input.user_domain != ""
+}
+
+# Operations implemented by the KMIP dispatcher. The Rust operation-enumeration
+# coverage test checks this set against every `OperationEnumeration` variant.
+implemented_kmip_operations := {
+    "activate",
+    "add_attribute",
+    "certify",
+    "check",
+    "create",
+    "create_key_pair",
+    "create_split_key",
+    "decrypt",
+    "delete_attribute",
+    "derive_key",
+    "destroy",
+    "discover_versions",
+    "encrypt",
+    "export",
+    "get",
+    "get_attribute_list",
+    "get_attributes",
+    "hash",
+    "import",
+    "interop",
+    "join_split_key",
+    "locate",
+    "log",
+    "login",
+    "logout",
+    "mac",
+    "mac_verify",
+    "modify_attribute",
+    "pkcs11",
+    "ping",
+    "query",
+    "re_certify",
+    "rekey",
+    "rekey_key_pair",
+    "register",
+    "revoke",
+    "rng_retrieve",
+    "rng_seed",
+    "set_attribute",
+    "set_constraints",
+    "sign",
+    "signature_verify",
+    "validate",
+    "get_constraints",
+}
+
+# KMIP operations present in the protocol enum but not dispatched by this server.
+# They remain denied by the default rule unless the request is a SuperAdmin.
+unsupported_kmip_operations := {
+    "obtain_lease",
+    "get_usage_allocation",
+    "archive",
+    "recover",
+    "cancel",
+    "poll",
+    "notify",
+    "put",
+    "delegated_login",
+    "adjust_attribute",
+    "set_endpoint_role",
+    "re_provision",
+    "set_defaults",
+    "query_asynchronous_requests",
+    "process",
+}
+
 # ---------------------------------------------------------------------------
 # Owners always have full access to their own objects.
 # ---------------------------------------------------------------------------
 allow if {
+    trusted_principal
     input.is_owner == true
 }
 
@@ -54,6 +209,7 @@ allow if {
 # (ANSI/INCITS 359 §4.2: top of the role hierarchy)
 # ---------------------------------------------------------------------------
 allow if {
+    trusted_principal
     input.roles[_] == "SuperAdmin"
 }
 
@@ -62,8 +218,10 @@ allow if {
 # (ANSI/INCITS 359 §4.2: senior role scoped to one namespace)
 # ---------------------------------------------------------------------------
 allow if {
+    trusted_principal
     input.roles[_] == "DomainAdmin"
     same_domain
+    implemented_kmip_operations[input.operation]
 }
 
 # ---------------------------------------------------------------------------
@@ -77,6 +235,7 @@ crypto_officer_ops := {
     "import",
     # Key retrieval and export
     "get",
+    "get_attribute_list",
     "export",
     "locate",
     "get_attributes",
@@ -87,16 +246,19 @@ crypto_officer_ops := {
     "add_attribute",
     # Key lifecycle management
     "activate",
+    "certify",
     "revoke",
-    "archive",
-    "recover",
     "destroy",
     # Re-keying
     "rekey",
     "rekey_key_pair",
+    "re_certify",
+    "register",
+    "join_split_key",
 }
 
 allow if {
+    trusted_principal
     input.roles[_] == "CryptoOfficer"
     same_domain
     crypto_officer_ops[input.operation]
@@ -115,6 +277,7 @@ allow if {
 # ---------------------------------------------------------------------------
 auditor_ops := {
     "locate",
+    "get_attribute_list",
     "get_attributes",
     "list_access",
     "query_access",
@@ -123,6 +286,7 @@ auditor_ops := {
 }
 
 allow if {
+    trusted_principal
     input.roles[_] == "Auditor"
     same_domain
     auditor_ops[input.operation]
@@ -143,10 +307,12 @@ user_ops := {
     # Locating and reading attributes of delegated objects is necessary
     # for the User to build valid KMIP requests
     "locate",
+    "get_attribute_list",
     "get_attributes",
 }
 
 allow if {
+    trusted_principal
     input.roles[_] == "User"
     same_domain
     user_ops[input.operation]
@@ -169,11 +335,11 @@ same_domain if {
 # Query via POST /v1/data/kms/reasons
 # Returns a set of matching reasons (avoids Rego "complete rule" conflicts).
 # ---------------------------------------------------------------------------
-reasons contains "owner"                  if { input.is_owner == true }
-reasons contains "super_admin_role"       if { input.roles[_] == "SuperAdmin"; not input.is_owner }
-reasons contains "domain_admin"           if { input.roles[_] == "DomainAdmin"; same_domain; not input.is_owner }
-reasons contains "crypto_officer"         if { input.roles[_] == "CryptoOfficer"; same_domain; crypto_officer_ops[input.operation]; not input.is_owner }
-reasons contains "auditor"                if { input.roles[_] == "Auditor"; same_domain; auditor_ops[input.operation]; not input.is_owner }
-reasons contains "user"                   if { input.roles[_] == "User"; same_domain; user_ops[input.operation]; not input.is_owner }
+reasons contains "owner"                  if { trusted_principal; input.is_owner == true }
+reasons contains "super_admin_role"       if { trusted_principal; input.roles[_] == "SuperAdmin"; not input.is_owner }
+reasons contains "domain_admin"           if { trusted_principal; input.roles[_] == "DomainAdmin"; same_domain; implemented_kmip_operations[input.operation]; not input.is_owner }
+reasons contains "crypto_officer"         if { trusted_principal; input.roles[_] == "CryptoOfficer"; same_domain; crypto_officer_ops[input.operation]; not input.is_owner }
+reasons contains "auditor"                if { trusted_principal; input.roles[_] == "Auditor"; same_domain; auditor_ops[input.operation]; not input.is_owner }
+reasons contains "user"                   if { trusted_principal; input.roles[_] == "User"; same_domain; user_ops[input.operation]; not input.is_owner }
 reasons contains "no_role"                if { count(input.roles) == 0; not input.is_owner }
 reasons contains "denied"                 if { not allow }

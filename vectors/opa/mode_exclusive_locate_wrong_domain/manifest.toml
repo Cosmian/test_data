@@ -1,0 +1,40 @@
+name = "OPA Exclusive: Locate filters objects outside the caller's domain"
+description = """
+The default CryptoOfficer creates a key in `kms-opa-test`, then a CryptoOfficer
+from `kms-opa-other` creates a newer key with the same name. The default
+CryptoOfficer performs a one-item Locate. OPA filters the newer cross-domain
+candidate and continues searching to return the older same-domain key.
+"""
+requires_env = ["KMS_OPA_URL", "KMS_AUTH_SERVER_URL", "KMS_TEST_OPA_OTHER_DOMAIN_JWT"]
+backends = ["sqlite"]
+
+[identities.other_domain]
+access_token_env = "KMS_TEST_OPA_OTHER_DOMAIN_JWT"
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+assert_success = true
+
+[steps.capture]
+key_id = "UniqueIdentifier"
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+identity = "other_domain"
+assert_success = true
+
+[steps.capture]
+foreign_key_id = "UniqueIdentifier"
+
+[[steps]]
+operation = "Locate"
+request = "step2_locate.json"
+assert_success = true
+
+[steps.assert_none_field]
+UniqueIdentifier = "{{foreign_key_id}}"
+
+[steps.assert_any_field]
+UniqueIdentifier = "{{key_id}}"

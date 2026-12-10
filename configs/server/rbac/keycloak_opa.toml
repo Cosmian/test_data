@@ -15,13 +15,9 @@
 # Pairing:  Keycloak realm `deploy/rbac_rego/keycloak/kms-realm.json` (issuer,
 #           audience, group names) and the OPA policy `test_data/opa/kms.rego`.
 #
-# Authorization model: exclusive — OPA is the only authority for the
-# operations the server routes through it (Create, Get, attribute changes...);
-# the policy always allows the object owner and every SuperAdmin. Native KMS
-# grants are ignored for those operations. Encrypt, Decrypt, Sign, MAC, Revoke,
-# Destroy, Rekey and Locate never reach OPA: they are authorized from the native
-# ownership and grants only (see `documentation/docs/configuration/authorization/mode2.md`).
-# Edit `opa_mode` to "enforcing" to try the two-gate model instead.
+# Authorization model: exclusive — OPA decides access for operations routed
+# through it; trusted owners and SuperAdmins are allowed by the sample policy.
+# See `documentation/docs/configuration/authorization/mode2.md` for details.
 # =============================================================================
 
 # Used by the Web UI for redirect URLs and CORS (the UI is not part of this stack).
@@ -60,6 +56,18 @@ jwt_auth_provider = [
 [opa]
 opa_url  = "http://opa:8181"
 opa_mode = "exclusive"
+
+[[opa.auth_sources]]
+source = "jwt:https://keycloak.localhost:8443/realms/kms"
+global_roles = ["SuperAdmin"]
+domain_roles = [
+  { role = "DomainAdmin", domain = "acme.com" },
+  { role = "CryptoOfficer", domain = "acme.com" },
+  { role = "Auditor", domain = "acme.com" },
+  { role = "User", domain = "acme.com" },
+  { role = "CryptoOfficer", domain = "globex.com" },
+  { role = "User", domain = "globex.com" },
+]
 
 [db]
 database_type  = "sqlite"
