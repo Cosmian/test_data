@@ -18,11 +18,26 @@
           "tag": "KeyFormatType",
           "type": "Enumeration",
           "value": "TransparentRSAPrivateKey"
-        },
+        }
+      ]
+    },
+    {
+      "tag": "PrivateKeyAttributes",
+      "value": [
         {
           "tag": "CryptographicUsageMask",
           "type": "Integer",
-          "value": 12
+          "value": 1
+        }
+      ]
+    },
+    {
+      "tag": "PublicKeyAttributes",
+      "value": [
+        {
+          "tag": "CryptographicUsageMask",
+          "type": "Integer",
+          "value": 2
         }
       ]
     }
