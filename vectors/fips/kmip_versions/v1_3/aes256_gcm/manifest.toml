@@ -20,11 +20,12 @@ assert_success = true
 operation = "Encrypt"
 request = "step3_encrypt.json"
 assert_success = true
+# The Authenticated Encryption Tag field exists only from KMIP 1.4 (§2.1.23): the tag is appended to Data
+assert_fields_absent = ["AuthenticatedEncryptionTag"]
 
 [steps.capture]
 ciphertext = "Data"
 nonce = "IVCounterNonce"
-auth_tag = "AuthenticatedEncryptionTag"
 
 [[steps]]
 operation = "Decrypt"

@@ -23,6 +23,15 @@ assert_success = false
 assert_error_reason = "Constraint_Violation"
 assert_error_contains = "violates the server constraints"
 
+# KMIP 2.0 has no Constraint Violation Result Reason (added in 2.1, §11.46)
+[[steps]]
+operation = "Create"
+request = "step2b_owner_create128_kmip_2_0.json"
+raw_request = true
+assert_success = false
+assert_error_reason = "Invalid_Field"
+assert_error_contains = "violates the server constraints"
+
 [[steps]]
 operation = "Create"
 request = "step3_create.json"
