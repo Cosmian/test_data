@@ -1,6 +1,6 @@
 # KMIP Version Matrix — Coverage Rationale
 
-These 153 vectors test a deliberate **subset** of KMIP operations across protocol
+These 160 vectors test a deliberate **subset** of KMIP operations across protocol
 versions 1.0–2.1. The purpose is to validate **wire format and enum serialization
 compatibility** across versions, not to exhaustively exercise every operation
 (that is already covered by the 500+ regression vectors in `test_data/vectors/fips/`
@@ -8,7 +8,7 @@ and `test_data/vectors/non-fips/`).
 
 ## Test scenario coverage matrix
 
-**153 vectors across 7 KMIP versions and 30 distinct scenarios.**
+**160 vectors across 7 KMIP versions and 32 distinct scenarios.**
 
 | # | Scenario | Cat | St | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 | 2.0 | 2.1 |
 |---|----------|-----|----|-----|-----|-----|-----|-----|-----|-----|
@@ -42,6 +42,8 @@ and `test_data/vectors/non-fips/`).
 | 28 | `hash_sha3_512` | Hash | 1 | — | — | — | ✓ | ✓ | ✓ | ✓ |
 | 29 | `derive_pbkdf2_sha256` | Derive | 6 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 30 | `derive_hkdf_sha256` | Derive | 6 | — | — | — | — | — | ✓ | ✓ |
+| 31 | `get_key_value_attributes` | Gen | 3–5 | ✓ | — | — | ✓ | ✓ | — | — |
+| 32 | `query_rngs` | Gen | 1 | — | — | — | ✓ | ✓ | ✓ | ✓ |
 
 > **Categories:** Gen = Generic lifecycle | Sym = Symmetric encrypt/decrypt | AsymS = Asymmetric sign/verify | AsymE = Asymmetric encrypt/decrypt | MAC | Hash | Derive
 > **St** = step count per vector (JSON request files)
@@ -50,13 +52,13 @@ and `test_data/vectors/non-fips/`).
 
 | Version | Vectors | New vs previous |
 |---------|---------|-----------------|
-| 1.0 | 5 | Foundation: Check, Query, GetAttributes, Locate, PBKDF2 |
+| 1.0 | 6 | Foundation: Check, Query, GetAttributes, Locate, PBKDF2 |
 | 1.1 | 6 | + DiscoverVersions |
 | 1.2 | 24 | + AES-128/192/256 (GCM/CBC/ECB), EC-P256/P384 sign, RSA-2048 OAEP/PSS/PKCS1.5 sign, RSA-4096 OAEP, HMAC-SHA256/384/512, RNGRetrieve |
-| 1.3 | 29 | + Hash SHA256/384/512, SHA3-256/512 |
-| 1.4 | 29 | (same matrix as 1.3 — wire format unchanged) |
-| 2.0 | 30 | + HKDF derivation |
-| 2.1 | 30 | (same matrix as 2.0 — wire format unchanged) |
+| 1.3 | 31 | + Hash SHA256/384/512, SHA3-256/512 |
+| 1.4 | 31 | (same matrix as 1.3 — wire format unchanged) |
+| 2.0 | 31 | + HKDF derivation |
+| 2.1 | 31 | (same matrix as 2.0 — wire format unchanged) |
 
 ---
 
@@ -75,6 +77,8 @@ and `test_data/vectors/non-fips/`).
 | Locate | Validates `Name` attribute query format (TemplateAttribute in 1.x vs Attributes in 2.x) |
 | Check | Validates usage limits check across versions |
 | GetAttributes | Validates attribute response format differences |
+| Get | Key Value never embeds Random Number Generator or other PyKMIP-undecodable attributes; Get Attributes still returns them |
+| Query (QueryRNGs) | RNGParameters / RNGAlgorithm / DRBGAlgorithm tag serialization (#1641) |
 
 ## Operations tested implicitly
 
