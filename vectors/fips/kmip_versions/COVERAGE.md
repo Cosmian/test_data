@@ -66,7 +66,8 @@ and `test_data/vectors/non-fips/`).
 
 | Operation(s) | Why |
 |---|---|
-| Encrypt / Decrypt (AES-GCM/CBC/ECB) | Validates `BlockCipherMode` enum codes; GCM auth tag handling differs in KMIP ≤1.2 (appended to `Data`) vs 1.3+ (separate `AuthenticatedEncryptionTag` field) |
+| Encrypt / Decrypt (AES-GCM/CBC/ECB) | Validates `BlockCipherMode` enum codes; GCM auth tag handling differs in KMIP ≤1.3 (appended to `Data`) vs 1.4+ (separate `AuthenticatedEncryptionTag` field) |
+| Encrypt/Decrypt (AES-GCM) | 1.0–1.3: tag appended to Data, no Authenticated Encryption Tag field (added in 1.4) |
 | Sign / SignatureVerify (EC, RSA) | Validates `DigitalSignatureAlgorithm` enum serialization — this enum was missing from the binary TTLV lookup table (bug found) |
 | Hash | Validates `HashingAlgorithm` enum codes — `SHA3256` name collides with `CryptographicAlgorithm::SHA3256` which has a different code (bug found) |
 | MAC / MACVerify | Validates `CryptographicAlgorithm` HMAC variant codes in binary TTLV |
@@ -125,7 +126,7 @@ Two test vector corrections were also made:
 - **HKDF not valid in KMIP < 2.0** — `DerivationMethod::HKDF` (0x0A) was added
   in KMIP 2.0; pre-2.0 vectors now use PBKDF2 only.
 
-- **KMIP ≤1.2 GCM auth tag** — `AuthenticatedEncryptionTag` did not exist as a
-  separate response field until KMIP 1.3. The server correctly concatenates it
-  to `Data` for ≤1.2 responses; vectors for those versions no longer try to
-  capture it as a separate field.
+- **KMIP ≤1.3 GCM auth tag** — `AuthenticatedEncryptionTag` did not exist as a
+  separate response field until KMIP 1.4 (§2.1.23). The server concatenates it
+  to `Data` for ≤1.3 responses; vectors for those versions assert the field is
+  absent and no longer try to capture it.
