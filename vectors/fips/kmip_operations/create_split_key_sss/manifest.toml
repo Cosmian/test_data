@@ -1,7 +1,7 @@
-name = "CreateSplitKey + JoinSplitKey: Shamir 2-of-3 round-trip (PolynomialSharingGf28)"
+name = "CreateSplitKey + JoinSplitKey: Shamir 2-of-3 round-trip (PolynomialSharingPrimeField)"
 description = """
 Creates an AES-256 symmetric key and splits it into 3 shares with Shamir secret sharing
-over GF(2^8) (PolynomialSharingGf28, threshold 2). Joining a single share is refused;
+over the P-256 scalar field (PolynomialSharingPrimeField, threshold 2). Joining a single share is refused;
 joining shares 1 and 3 (any 2 of the 3) reconstructs the key and the reconstructed object is
 a SymmetricKey.
 """

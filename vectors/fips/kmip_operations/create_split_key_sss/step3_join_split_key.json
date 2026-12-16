@@ -19,7 +19,7 @@
     {
       "tag": "SplitKeyMethod",
       "type": "Enumeration",
-      "value": "PolynomialSharingGf28"
+      "value": "PolynomialSharingPrimeField"
     }
   ]
 }
