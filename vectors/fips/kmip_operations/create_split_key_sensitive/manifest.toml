@@ -12,6 +12,13 @@ assert_success = true
 key_id = "UniqueIdentifier"
 
 [[steps]]
+operation = "Create (second key)"
+request = "step1b_create_key.json"
+assert_success = true
+[steps.capture]
+key2_id = "UniqueIdentifier"
+
+[[steps]]
 operation = "CreateSplitKey (Sensitive=false)"
 request = "step2_split_sensitive_false.json"
 assert_success = true

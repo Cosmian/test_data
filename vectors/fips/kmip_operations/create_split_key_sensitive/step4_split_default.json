@@ -9,7 +9,7 @@
     {
       "tag": "UniqueIdentifier",
       "type": "TextString",
-      "value": "{{key_id}}"
+      "value": "{{key2_id}}"
     },
     {
       "tag": "SplitKeyParts",
