@@ -68,6 +68,7 @@ and `test_data/vectors/non-fips/`).
 |---|---|
 | Encrypt / Decrypt (AES-GCM/CBC/ECB) | Validates `BlockCipherMode` enum codes; GCM auth tag handling differs in KMIP ≤1.3 (appended to `Data`) vs 1.4+ (separate `AuthenticatedEncryptionTag` field) |
 | Encrypt/Decrypt (AES-GCM) | 1.0–1.3: tag appended to Data, no Authenticated Encryption Tag field (added in 1.4) |
+| Query (QueryOperations/QueryObjects) | operations and object types filtered to the client's 1.x minor (Discover Versions/Re-key Key Pair 1.1; crypto/RNG/split-key and PGP Key 1.2; Import/Export 1.4) |
 | Sign / SignatureVerify (EC, RSA) | Validates `DigitalSignatureAlgorithm` enum serialization — this enum was missing from the binary TTLV lookup table (bug found) |
 | Hash | Validates `HashingAlgorithm` enum codes — `SHA3256` name collides with `CryptographicAlgorithm::SHA3256` which has a different code (bug found) |
 | MAC / MACVerify | Validates `CryptographicAlgorithm` HMAC variant codes in binary TTLV |
