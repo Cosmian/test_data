@@ -1,0 +1,41 @@
+name = "ReKey keeps user tags"
+description = """
+Non-regression for #1632: the key produced by ReKey keeps the user tags of the key it \
+replaces, so a Locate by tag finds it.
+"""
+
+[[steps]]
+operation = "Create"
+request = "step1_create_tagged_key.json"
+assert_success = true
+
+[steps.capture]
+key_id = "UniqueIdentifier"
+
+[[steps]]
+operation = "ReKey"
+request = "step2_rekey.json"
+assert_success = true
+
+[steps.capture]
+new_key_id = "UniqueIdentifier"
+
+[[steps]]
+operation = "Locate"
+request = "step3_locate_by_tag.json"
+assert_success = true
+
+# The shared database may hold keys with this tag from earlier runs: only require that the
+# replacement is among the results.
+[steps.assert_any_field]
+UniqueIdentifier = "{{new_key_id}}"
+
+[[steps]]
+operation = "Revoke"
+request = "step4_revoke.json"
+assert_success = true
+
+[[steps]]
+operation = "Destroy"
+request = "step5_destroy.json"
+assert_success = true
