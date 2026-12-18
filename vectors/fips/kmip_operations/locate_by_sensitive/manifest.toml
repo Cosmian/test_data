@@ -1,7 +1,7 @@
 name = "Locate by Sensitive (binary TTLV)"
 description = """
-Regression for #1680 (KMIPKit item 3): Locate by Sensitive = true was ignored and returned every
-object. KMIP 2.1 §6.1.28: returned objects SHALL match all of the attributes in the request.
+Regression for #1680: Locate by Sensitive = true returns the sensitive key only.
+KMIPKit item 3: Locate by Sensitive = true was ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL match all of the attributes in the request.
 """
 wire_format = "binary"
 

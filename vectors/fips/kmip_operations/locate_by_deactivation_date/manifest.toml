@@ -1,7 +1,7 @@
 name = "Locate by Deactivation Date (binary TTLV)"
 description = """
-Regression for #1680 (KMIPKit item 3): Locate by DeactivationDate = 0xF487A880 (2100-01-02) was
-ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL match all of the
+Regression for #1680: Locate by a Deactivation Date (equality, then a two-instance range) returns the matching key only.
+KMIPKit item 3: Locate by DeactivationDate = 0xF487A880 (2100-01-02) was ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL match all of the
 attributes in the request. A single Date is an equality; two instances are an inclusive range.
 """
 wire_format = "binary"

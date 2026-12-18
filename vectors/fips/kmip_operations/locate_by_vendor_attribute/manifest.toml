@@ -1,7 +1,7 @@
 name = "Locate by Vendor Attribute (binary TTLV)"
 description = """
-Regression for #1680 (KMIPKit item 3): Locate by the Vendor Attribute kmipkit/interop =
-"a vendor value" was ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL
+Regression for #1680: Locate by a non-tag Vendor Attribute returns the matching key only; the PKCS#11-style tag filter is unchanged.
+KMIPKit item 3: Locate by the Vendor Attribute kmipkit/interop = "a vendor value" was ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL
 match all of the attributes in the request. The cosmian/tag Vendor Attribute that PKCS#11 and CNG
 send with an Object Type still finds both keys, and combined with the other Vendor Attribute
 only the matching one.
