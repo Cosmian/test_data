@@ -1,7 +1,7 @@
 # Test KMS server — plain HTTP, no authentication, `/kmip` JSON responses with KMIP Profiles 2.1
-# §5.5.1.1 enumeration names (`[kmip] json_spec_enum_names = true`).
+# §5.5.1.1 tag and enumeration names (`[kmip] json_spec_names = true`).
 # Bound to port 10001; the test harness allocates a free port at runtime.
-# Loaded by vectors with `server_config = "test_data/configs/server/test/kmip_json_spec_enum_names.toml"`
+# Loaded by vectors with `server_config = "test_data/configs/server/test/kmip_json_spec_names.toml"`
 # (the #1687 /kmip JSON response-name vector).
 
 default_username = "tech@cosmian.com"
@@ -14,15 +14,15 @@ hostname = "0.0.0.0"
 
 [db]
 database_type = "sqlite"
-sqlite_path = "/tmp/kms_test_kmip_json_spec_enum_names"
+sqlite_path = "/tmp/kms_test_kmip_json_spec_names"
 clear_database = true
 
 [workspace]
-root_data_path = "/tmp/kms_test_workspace_kmip_json_spec_enum_names"
+root_data_path = "/tmp/kms_test_workspace_kmip_json_spec_names"
 tmp_path = "/tmp"
 
 [kmip]
-json_spec_enum_names = true
+json_spec_names = true
 
 [google_cse_config]
 google_cse_enable = true
