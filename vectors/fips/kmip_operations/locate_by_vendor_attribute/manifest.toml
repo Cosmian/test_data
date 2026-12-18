@@ -1,6 +1,6 @@
 name = "Locate by Vendor Attribute (binary TTLV)"
 description = """
-Regression for #1680: Locate by a non-tag Vendor Attribute returns the matching key only; the PKCS#11-style tag filter is unchanged.
+Regression for #1680: Locate by a non-tag Vendor Attribute returns the matching key only; the PKCS#11-style tag filter is unchanged, and a filter tag that is no attribute is refused.
 KMIPKit item 3: Locate by the Vendor Attribute kmipkit/interop = "a vendor value" was ignored and returned every object. KMIP 2.1 §6.1.28: returned objects SHALL
 match all of the attributes in the request. The cosmian/tag Vendor Attribute that PKCS#11 and CNG
 send with an Object Type still finds both keys, and combined with the other Vendor Attribute
@@ -50,12 +50,20 @@ UniqueIdentifier = "{{match_id}}"
 [steps.assert_none_field]
 UniqueIdentifier = "{{other_id}}"
 
+# An extension tag that is no Attributes field would be dropped and match every object.
+[[steps]]
+operation = "Locate (unknown extension tag 0x54FFFF)"
+request = "step6_locate_unknown_extension_tag.json"
+assert_success = false
+assert_error_reason = "Invalid_Attribute"
+assert_error_contains = "Locate cannot filter on unknown attribute 0x54FFFF"
+
 [[steps]]
 operation = "Destroy"
-request = "step6_destroy_match.json"
+request = "step7_destroy_match.json"
 assert_success = true
 
 [[steps]]
 operation = "Destroy"
-request = "step7_destroy_other.json"
+request = "step8_destroy_other.json"
 assert_success = true
