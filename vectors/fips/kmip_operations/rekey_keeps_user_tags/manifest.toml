@@ -1,7 +1,7 @@
-name = "ReKey keeps user tags"
+name = "ReKey moves user tags to the replacement"
 description = """
-Non-regression for #1632: the key produced by ReKey keeps the user tags of the key it \
-replaces, so a Locate by tag finds it.
+Non-regression for #1632: the user tags of a key move to the key produced by ReKey, so a \
+Locate by tag finds the replacement and no longer the replaced key.
 """
 
 [[steps]]
@@ -29,6 +29,10 @@ assert_success = true
 # replacement is among the results.
 [steps.assert_any_field]
 UniqueIdentifier = "{{new_key_id}}"
+
+# The replaced key lost the tag, like KMIP moves the Name attribute.
+[steps.assert_none_field]
+UniqueIdentifier = "{{key_id}}"
 
 [[steps]]
 operation = "Revoke"
