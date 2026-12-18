@@ -7,7 +7,7 @@
         {
           "tag": "CryptographicAlgorithm",
           "type": "Enumeration",
-          "value": "ECDH"
+          "value": "EC"
         },
         {
           "tag": "CryptographicDomainParameters",
@@ -18,16 +18,6 @@
               "value": "P384"
             }
           ]
-        },
-        {
-          "tag": "CryptographicUsageMask",
-          "type": "Integer",
-          "value": 2097152
-        },
-        {
-          "tag": "ObjectType",
-          "type": "Enumeration",
-          "value": "PrivateKey"
         },
         {
           "tag": "ActivationDate",
@@ -40,39 +30,9 @@
       "tag": "PrivateKeyAttributes",
       "value": [
         {
-          "tag": "CryptographicAlgorithm",
-          "type": "Enumeration",
-          "value": "ECDH"
-        },
-        {
-          "tag": "CryptographicDomainParameters",
-          "value": [
-            {
-              "tag": "RecommendedCurve",
-              "type": "Enumeration",
-              "value": "P384"
-            }
-          ]
-        },
-        {
           "tag": "CryptographicUsageMask",
           "type": "Integer",
-          "value": 2097152
-        },
-        {
-          "tag": "KeyFormatType",
-          "type": "Enumeration",
-          "value": "ECPrivateKey"
-        },
-        {
-          "tag": "ObjectType",
-          "type": "Enumeration",
-          "value": "PrivateKey"
-        },
-        {
-          "tag": "ActivationDate",
-          "type": "DateTime",
-          "value": "2024-01-01T00:00:00Z"
+          "value": 1
         }
       ]
     },
@@ -80,39 +40,9 @@
       "tag": "PublicKeyAttributes",
       "value": [
         {
-          "tag": "CryptographicAlgorithm",
-          "type": "Enumeration",
-          "value": "ECDH"
-        },
-        {
-          "tag": "CryptographicDomainParameters",
-          "value": [
-            {
-              "tag": "RecommendedCurve",
-              "type": "Enumeration",
-              "value": "P384"
-            }
-          ]
-        },
-        {
           "tag": "CryptographicUsageMask",
           "type": "Integer",
-          "value": 2097152
-        },
-        {
-          "tag": "KeyFormatType",
-          "type": "Enumeration",
-          "value": "TransparentECPublicKey"
-        },
-        {
-          "tag": "ObjectType",
-          "type": "Enumeration",
-          "value": "PublicKey"
-        },
-        {
-          "tag": "ActivationDate",
-          "type": "DateTime",
-          "value": "2024-01-01T00:00:00Z"
+          "value": 2
         }
       ]
     }
