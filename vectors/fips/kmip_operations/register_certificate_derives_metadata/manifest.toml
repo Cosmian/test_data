@@ -1,5 +1,6 @@
 name = "Register derives the certificate metadata over supplied values"
 description = """
+Register with a supplied CertificateSubjectCN stores the CN of the certificate, not the supplied one.
 KMIP 2.1 §4.6 Table 40 ("Initially set by: Server ... When implicitly set: Register"), over
 binary TTLV: Register of a certificate (CN=kmipkit leaf) with a supplied
 CertificateSubjectCN = "forged" stores the CN derived from the certificate. Get Attributes
