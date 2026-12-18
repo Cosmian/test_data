@@ -2,7 +2,7 @@
 # §5.5.1.1 enumeration names (`[kmip] json_spec_enum_names = true`).
 # Bound to port 10001; the test harness allocates a free port at runtime.
 # Loaded by vectors with `server_config = "test_data/configs/server/test/kmip_json_spec_enum_names.toml"`
-# and by `mise run test:interop:kmipkit`.
+# (the #1687 /kmip JSON response-name vector).
 
 default_username = "tech@cosmian.com"
 kms_public_url = "http://localhost:10001/google_cse"
