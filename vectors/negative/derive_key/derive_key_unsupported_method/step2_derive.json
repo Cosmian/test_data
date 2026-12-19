@@ -14,7 +14,7 @@
     {
       "tag": "DerivationMethod",
       "type": "Enumeration",
-      "value": "NIST800_108C"
+      "value": "NIST800_108F"
     },
     {
       "tag": "DerivationParameters",

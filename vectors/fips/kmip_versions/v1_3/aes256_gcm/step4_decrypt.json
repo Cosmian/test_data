@@ -30,11 +30,6 @@
       "tag": "IVCounterNonce",
       "type": "ByteString",
       "value": "{{nonce}}"
-    },
-    {
-      "tag": "AuthenticatedEncryptionTag",
-      "type": "ByteString",
-      "value": "{{auth_tag}}"
     }
   ]
 }
