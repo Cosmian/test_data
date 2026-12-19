@@ -43,6 +43,15 @@ assert_success = true
 [steps.assert_fields]
 RotateInterval = "0x0000000000000000"
 
+# Verify the retired key reports RotateLatest=false (stored value, not the key block copy)
+[[steps]]
+operation = "GetAttributes"
+request = "step3_get_attributes.json"
+assert_success = true
+[steps.assert_fields]
+RotateLatest = "false"
+RotateInterval = "0x0000000000000000"
+
 # Cleanup
 [[steps]]
 operation = "Destroy"
