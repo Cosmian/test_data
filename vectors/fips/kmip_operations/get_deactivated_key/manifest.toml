@@ -2,7 +2,7 @@ name = "Get of a Deactivated key"
 description = """\
 KMIP 2.1 §6.1.19: Get does not forbid a Deactivated object (§4.57 only forbids applying \
 protection with it). An active AES key revoked with reason Unspecified (Deactivated) is still \
-returned by Get, with its key material.\
+returned by Get, with its key material and its current State.\
 """
 
 [[steps]]
@@ -33,3 +33,4 @@ assert_success = true
 
 [steps.assert_fields]
 ObjectType = "SymmetricKey"
+State = "Deactivated"

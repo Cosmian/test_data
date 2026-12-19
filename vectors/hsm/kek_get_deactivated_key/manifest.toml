@@ -1,0 +1,31 @@
+name = "KEK-wrapped: Get of a Deactivated key returns its current State"
+description = """\
+An AES-256 key created on a KMS server with the SoftHSM2 KEK enabled is stored wrapped at rest, \
+so Revoke cannot update the attributes inside its key block. KMIP 2.1 §6.1.19: Get still returns \
+the key with its current State (Deactivated), not the State it was wrapped with (Active).\
+"""
+server_type = "hsm_kek"
+requires_env = ["HSM_SLOT_ID"]
+backends = ["sqlite"]
+
+[[steps]]
+operation = "Create"
+request = "step1_create.json"
+assert_success = true
+
+[steps.capture]
+key_id = "UniqueIdentifier"
+
+[[steps]]
+operation = "Revoke"
+request = "step2_revoke.json"
+assert_success = true
+
+[[steps]]
+operation = "Get"
+request = "step3_get.json"
+assert_success = true
+
+[steps.assert_fields]
+ObjectType = "SymmetricKey"
+State = "Deactivated"
