@@ -3,7 +3,8 @@ description = """
 A Covercrypt Encrypt whose plaintext is a serialized BulkData (0x8787 prefix) returns a \
 BulkData of ciphertexts sharing one encapsulation; Decrypt of that BulkData returns the \
 BulkData of plaintexts, including an empty item. A BulkData item too short to hold an \
-encapsulation is rejected.
+encapsulation is rejected. A single plaintext that only starts with a valid BulkData \
+prefix round-trips whole.
 """
 
 [[steps]]
@@ -40,3 +41,19 @@ operation = "Decrypt"
 request = "step5_decrypt_truncated_item.json"
 assert_success = false
 assert_error_reason = "Cryptographic_Failure"
+
+# A single plaintext that only starts with a valid BulkData prefix (0x878700) followed by
+# more bytes is not a BulkData: it must round-trip whole, not lose its tail.
+[[steps]]
+operation = "Encrypt"
+request = "step6_encrypt_bulk_prefixed_single.json"
+assert_success = true
+[steps.capture]
+single_ciphertext = "Data"
+
+[[steps]]
+operation = "Decrypt"
+request = "step7_decrypt_bulk_prefixed_single.json"
+assert_success = true
+[steps.assert_fields]
+Data = "878700FF"
