@@ -4,7 +4,7 @@ An AES-256 key created on a KMS server with the SoftHSM2 KEK enabled is stored w
 so Revoke cannot update the attributes inside its key block. KMIP 2.1 §6.1.19: Get still returns \
 the key with its current State (Deactivated), not the State it was wrapped with (Active). \
 The same holds when the server unwraps the key and wraps it again for the client with \
-TTLVEncoding (KMIP 2.1 §2.1.5), which seals the whole Key Value, attributes included: the \
+TTLVEncoding (KMIP 2.1 §3.3), which seals the whole Key Value, attributes included: the \
 deterministic AES key wrap (RFC 5649) of the same request then differs before and after Revoke.\
 """
 server_type = "hsm_kek"

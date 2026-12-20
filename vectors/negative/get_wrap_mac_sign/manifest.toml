@@ -1,5 +1,5 @@
 name = "Negative: Get wrapped with Wrapping Method MAC/sign"
-description = "KMIP 2.1 §11.29: only the Encrypt Wrapping Method is supported; MAC/sign is refused with Feature_Not_Supported (not Key_Wrap_Type_Not_Supported, which is about Key Wrap Type), while Encrypt with the same KEK succeeds (#1686, KMIPKit item 21g)"
+description = "KMIP 2.1 §11.62: only the Encrypt Wrapping Method is supported; MAC/sign is refused with Feature_Not_Supported (not Key_Wrap_Type_Not_Supported, which is about Key Wrap Type), while Encrypt with the same KEK succeeds (#1686, KMIPKit item 21g)"
 
 [[steps]]
 operation = "Create"
