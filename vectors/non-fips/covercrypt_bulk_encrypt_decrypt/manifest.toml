@@ -4,7 +4,7 @@ A Covercrypt Encrypt whose plaintext is a serialized BulkData (0x8787 prefix) re
 BulkData of ciphertexts sharing one encapsulation; Decrypt of that BulkData returns the \
 BulkData of plaintexts, including an empty item. A BulkData item too short to hold an \
 encapsulation is rejected. A single plaintext that only starts with a valid BulkData \
-prefix round-trips whole.
+prefix, or with an overlong LEB128 count, round-trips whole.
 """
 
 [[steps]]
@@ -57,3 +57,18 @@ request = "step7_decrypt_bulk_prefixed_single.json"
 assert_success = true
 [steps.assert_fields]
 Data = "878700FF"
+
+# An overlong LEB128 count (0x8000 for zero items) is not a canonical BulkData either.
+[[steps]]
+operation = "Encrypt"
+request = "step8_encrypt_overlong_bulk_prefix_single.json"
+assert_success = true
+[steps.capture]
+overlong_ciphertext = "Data"
+
+[[steps]]
+operation = "Decrypt"
+request = "step9_decrypt_overlong_bulk_prefix_single.json"
+assert_success = true
+[steps.assert_fields]
+Data = "87878000"
