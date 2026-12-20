@@ -65,6 +65,8 @@ UniqueIdentifier = "{{key_id}}"
 operation = "Get"
 request = "step08_get.json"
 assert_success = true
+[steps.assert_none_field]
+AttributeName = "Random Number Generator"
 
 # Step 9: GetAttributes — verify State=Active and ActivationDate is set
 # In KMIP 1.4, State is wrapped inside Attribute/AttributeValue (not a bare tag)
@@ -96,6 +98,8 @@ UniqueIdentifier = "{{new_key_id}}"
 operation = "Get"
 request = "step12_get_new.json"
 assert_success = true
+[steps.assert_none_field]
+AttributeName = "Random Number Generator"
 
 # Step 13: GetAttributes — verify new key is Active AND OperationPolicyName is preserved after ReKey
 [[steps]]

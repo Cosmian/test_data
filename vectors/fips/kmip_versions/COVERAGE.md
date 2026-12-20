@@ -1,6 +1,6 @@
 # KMIP Version Matrix — Coverage Rationale
 
-These 153 vectors test a deliberate **subset** of KMIP operations across protocol
+These 160 vectors test a deliberate **subset** of KMIP operations across protocol
 versions 1.0–2.1. The purpose is to validate **wire format and enum serialization
 compatibility** across versions, not to exhaustively exercise every operation
 (that is already covered by the 500+ regression vectors in `test_data/vectors/fips/`
@@ -8,7 +8,7 @@ and `test_data/vectors/non-fips/`).
 
 ## Test scenario coverage matrix
 
-**153 vectors across 7 KMIP versions and 30 distinct scenarios.**
+**160 vectors across 7 KMIP versions and 32 distinct scenarios.**
 
 | # | Scenario | Cat | St | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 | 2.0 | 2.1 |
 |---|----------|-----|----|-----|-----|-----|-----|-----|-----|-----|
@@ -42,6 +42,8 @@ and `test_data/vectors/non-fips/`).
 | 28 | `hash_sha3_512` | Hash | 1 | — | — | — | ✓ | ✓ | ✓ | ✓ |
 | 29 | `derive_pbkdf2_sha256` | Derive | 6 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 30 | `derive_hkdf_sha256` | Derive | 6 | — | — | — | — | — | ✓ | ✓ |
+| 31 | `get_key_value_attributes` | Gen | 3–5 | ✓ | — | — | ✓ | ✓ | — | — |
+| 32 | `query_rngs` | Gen | 1 | — | — | — | ✓ | ✓ | ✓ | ✓ |
 
 > **Categories:** Gen = Generic lifecycle | Sym = Symmetric encrypt/decrypt | AsymS = Asymmetric sign/verify | AsymE = Asymmetric encrypt/decrypt | MAC | Hash | Derive
 > **St** = step count per vector (JSON request files)
@@ -50,13 +52,13 @@ and `test_data/vectors/non-fips/`).
 
 | Version | Vectors | New vs previous |
 |---------|---------|-----------------|
-| 1.0 | 5 | Foundation: Check, Query, GetAttributes, Locate, PBKDF2 |
+| 1.0 | 6 | Foundation: Check, Query, GetAttributes, Locate, PBKDF2 |
 | 1.1 | 6 | + DiscoverVersions |
 | 1.2 | 24 | + AES-128/192/256 (GCM/CBC/ECB), EC-P256/P384 sign, RSA-2048 OAEP/PSS/PKCS1.5 sign, RSA-4096 OAEP, HMAC-SHA256/384/512, RNGRetrieve |
-| 1.3 | 29 | + Hash SHA256/384/512, SHA3-256/512 |
-| 1.4 | 29 | (same matrix as 1.3 — wire format unchanged) |
-| 2.0 | 30 | + HKDF derivation |
-| 2.1 | 30 | (same matrix as 2.0 — wire format unchanged) |
+| 1.3 | 31 | + Hash SHA256/384/512, SHA3-256/512 |
+| 1.4 | 31 | (same matrix as 1.3 — wire format unchanged) |
+| 2.0 | 31 | + HKDF derivation |
+| 2.1 | 31 | (same matrix as 2.0 — wire format unchanged) |
 
 ---
 
@@ -64,7 +66,9 @@ and `test_data/vectors/non-fips/`).
 
 | Operation(s) | Why |
 |---|---|
-| Encrypt / Decrypt (AES-GCM/CBC/ECB) | Validates `BlockCipherMode` enum codes; GCM auth tag handling differs in KMIP ≤1.2 (appended to `Data`) vs 1.3+ (separate `AuthenticatedEncryptionTag` field) |
+| Encrypt / Decrypt (AES-GCM/CBC/ECB) | Validates `BlockCipherMode` enum codes; GCM auth tag handling differs in KMIP ≤1.3 (appended to `Data`) vs 1.4+ (separate `AuthenticatedEncryptionTag` field) |
+| Encrypt/Decrypt (AES-GCM) | 1.0–1.3: tag appended to Data, no Authenticated Encryption Tag field (added in 1.4) |
+| Query (QueryOperations/QueryObjects) | operations and object types filtered to the client's 1.x minor (Discover Versions/Re-key Key Pair 1.1; crypto/RNG/split-key and PGP Key 1.2; Import/Export 1.4) |
 | Sign / SignatureVerify (EC, RSA) | Validates `DigitalSignatureAlgorithm` enum serialization — this enum was missing from the binary TTLV lookup table (bug found) |
 | Hash | Validates `HashingAlgorithm` enum codes — `SHA3256` name collides with `CryptographicAlgorithm::SHA3256` which has a different code (bug found) |
 | MAC / MACVerify | Validates `CryptographicAlgorithm` HMAC variant codes in binary TTLV |
@@ -75,6 +79,8 @@ and `test_data/vectors/non-fips/`).
 | Locate | Validates `Name` attribute query format (TemplateAttribute in 1.x vs Attributes in 2.x) |
 | Check | Validates usage limits check across versions |
 | GetAttributes | Validates attribute response format differences |
+| Get | Key Value never embeds Random Number Generator or other PyKMIP-undecodable attributes; Get Attributes still returns them |
+| Query (QueryRNGs) | RNGParameters / RNGAlgorithm / DRBGAlgorithm tag serialization (#1641) |
 
 ## Operations tested implicitly
 
@@ -121,7 +127,7 @@ Two test vector corrections were also made:
 - **HKDF not valid in KMIP < 2.0** — `DerivationMethod::HKDF` (0x0A) was added
   in KMIP 2.0; pre-2.0 vectors now use PBKDF2 only.
 
-- **KMIP ≤1.2 GCM auth tag** — `AuthenticatedEncryptionTag` did not exist as a
-  separate response field until KMIP 1.3. The server correctly concatenates it
-  to `Data` for ≤1.2 responses; vectors for those versions no longer try to
-  capture it as a separate field.
+- **KMIP ≤1.3 GCM auth tag** — `AuthenticatedEncryptionTag` did not exist as a
+  separate response field until KMIP 1.4 (§2.1.23). The server concatenates it
+  to `Data` for ≤1.3 responses; vectors for those versions assert the field is
+  absent and no longer try to capture it.
