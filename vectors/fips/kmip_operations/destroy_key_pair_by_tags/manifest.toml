@@ -1,5 +1,6 @@
 name = "Destroy a Key Pair by Tags"
 description = "Revokes then destroys both keys of a key pair through their shared tag (the cascade from the private key already destroys the public key), checks both are Destroyed, then checks a second destroy by the same tags fails"
+non_fips = true
 
 # A key created first gives a unique tag value: vectors share one server, never use a fixed tag.
 [[steps]]
