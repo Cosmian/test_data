@@ -4,6 +4,7 @@ Verifies that ReCertify properly sets ReplacementObjectLink on the old certifica
 and ReplacedObjectLink on the new certificate, forming a bidirectional chain. \
 Also verifies that the new certificate is in Active state.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

@@ -9,6 +9,7 @@ requires_env = ["HSM_SLOT_ID"]
 backends = ["sqlite"]
 
 # Cleanup: destroy keys from any prior run (may not exist)
+custom_test = true
 [[steps]]
 operation = "Destroy"
 request = "step4_destroy_sk.json"

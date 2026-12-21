@@ -4,6 +4,7 @@ Verifies that after ReKeyKeyPair on an RSA-2048 key pair, the new private key \
 can sign and the new public key can verify the signature (RSA-PSS SHA-256).
 Complements rekey_keypair_rsa_encrypt_decrypt and rekey_keypair_ec_sign_verify.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

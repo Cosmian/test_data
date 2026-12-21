@@ -3,6 +3,7 @@ description = """
 Verifies that re-keying a key pair twice creates a proper chain. \
 KP1 -> KP2 -> KP3 with correct link attributes.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

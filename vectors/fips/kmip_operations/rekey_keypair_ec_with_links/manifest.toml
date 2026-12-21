@@ -3,6 +3,7 @@ description = """
 Verifies that ReKeyKeyPair on an EC P-256 key pair properly sets \
 ReplacementObjectLink on both old keys and ReplacedObjectLink on both new keys.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"
