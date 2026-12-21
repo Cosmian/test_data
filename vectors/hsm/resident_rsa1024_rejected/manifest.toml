@@ -8,6 +8,7 @@ Tests: FIPS algorithm policy enforcement for HSM-destined keypairs.
 server_type = "hsm_kek"
 requires_env = ["HSM_SLOT_ID"]
 backends = ["sqlite"]
+fips_only = true
 
 [[steps]]
 operation = "CreateKeyPair"

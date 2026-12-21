@@ -1,5 +1,6 @@
 name = "Certify, Validate, Revoke, Re-Validate"
 description = "Creates a self-signed certificate, validates it (valid), revokes it, then re-validates (invalid)"
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

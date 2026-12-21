@@ -1,5 +1,6 @@
 name = "KAT: secp256k1 ECDSA sign (RFC 6979 §A.2.5 self-computed)"
 description = "Known-Answer Test: secp256k1 ECDSA deterministic signature (RFC 6979) of message 'sample' with SHA-256"
+non_fips = true
 
 [[steps]]
 operation = "Import"

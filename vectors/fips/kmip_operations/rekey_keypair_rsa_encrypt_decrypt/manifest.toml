@@ -3,6 +3,7 @@ description = """
 Verifies that after ReKeyKeyPair, the new public key can encrypt \
 and the new private key can decrypt.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

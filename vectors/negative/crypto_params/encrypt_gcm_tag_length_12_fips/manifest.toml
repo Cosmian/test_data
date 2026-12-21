@@ -1,5 +1,6 @@
 name = "Negative (FIPS): Encrypt GCM With A Truncated Tag"
 description = "A FIPS build seals AES-GCM with the full 16-byte tag only (SP 800-38D 5.2.1.2)"
+fips_only = true
 
 [[steps]]
 operation = "Create"
