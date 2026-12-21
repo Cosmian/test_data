@@ -1,5 +1,6 @@
 name = "Negative (FIPS): Create ChaCha20-Poly1305 And ChaCha20 Keys"
 description = "A FIPS build refuses to create ChaCha20-Poly1305 and pure ChaCha20 symmetric keys (not FIPS-approved) instead of creating keys that could never be used"
+fips_only = true
 
 [[steps]]
 operation = "Create"
