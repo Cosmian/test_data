@@ -1,5 +1,6 @@
 name = "KAT: AES-128-GMAC MAC with caller IV (IEEE 802.1AE, OpenSSL 3.1.2 evpmac_common.txt)"
 description = "Non-FIPS only: a FIPS build refuses a caller-chosen GMAC IV (SP 800-38D 9.1, IG C.H). MAC with the IV in IVCounterNonce returns IV || tag, which verifies"
+non_fips = true
 
 [[steps]]
 operation = "Import"

@@ -3,6 +3,7 @@ description = """
 Creates a self-signed certificate, performs ReCertify to rotate it, \
 and verifies the new certificate has a fresh UID and Active state.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

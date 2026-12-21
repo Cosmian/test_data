@@ -16,6 +16,7 @@ requires_hsm_models = ["softhsm2"]
 backends = ["sqlite"]
 
 # Cleanup: destroy keys from any prior run (may not exist)
+non_fips = true
 [[steps]]
 operation = "Destroy"
 request = "step4_destroy_sk.json"

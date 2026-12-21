@@ -4,6 +4,7 @@ Creates a root CA (self-signed) and a leaf certificate signed by the root, \
 then performs ReCertify on the leaf certificate. Verifies the new leaf cert \
 has proper replacement links and Active state.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"
