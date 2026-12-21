@@ -3,6 +3,7 @@ description = """
 Verifies that ReKeyKeyPair succeeds for an EC P-256 key pair, \
 returning new private and public key UIDs.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

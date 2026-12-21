@@ -8,6 +8,7 @@ the ReKeyKeyPair V14↔V21 conversion was not implemented.
 """
 wire_format = "json"
 kmip_version = [1, 4]
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

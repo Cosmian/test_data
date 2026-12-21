@@ -2,6 +2,7 @@ name = "KMIP 3.0 EC Key Pair Sign/Verify (binary)"
 description = "Creates EC P-256 key pair, signs, and verifies using KMIP 3.0 binary wire format"
 wire_format = "binary"
 kmip_version = [3, 0]
+ignore = "not run before auto-discovery: enable once verified"
 
 [[steps]]
 operation = "CreateKeyPair"

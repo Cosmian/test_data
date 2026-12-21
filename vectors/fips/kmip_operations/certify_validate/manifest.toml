@@ -1,5 +1,6 @@
 name = "Certify and Validate Certificate"
 description = "Creates an EC key pair, self-signs a certificate, validates it, then cleans up"
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

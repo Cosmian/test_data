@@ -23,6 +23,7 @@ requires_env = ["KMS_OPA_URL", "KMS_AUTH_SERVER_URL"]
 backends = ["sqlite"]
 
 # other-domain CryptoOfficer creates the key (object_domain = kms-opa-other).
+ignore = "not run before auto-discovery: enable once verified"
 [identities.other_domain]
 access_token_env = "KMS_TEST_OPA_OTHER_DOMAIN_JWT"
 
