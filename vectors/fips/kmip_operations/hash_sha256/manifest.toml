@@ -1,6 +1,5 @@
 name = "SHA-256 Hash"
 description = "Computes a SHA-256 hash of data"
-non_fips = true
 
 [[steps]]
 operation = "Hash"

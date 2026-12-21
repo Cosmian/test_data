@@ -1,6 +1,5 @@
 name = "Activate Key Lifecycle"
 description = "Creates a pre-active key, verifies encrypt fails, activates it, encrypts successfully"
-non_fips = true
 
 [[steps]]
 operation = "Create"

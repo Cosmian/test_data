@@ -1,6 +1,5 @@
 name = "Query Server Capabilities"
 description = "Queries server information, supported operations, and supported object types"
-non_fips = true
 
 [[steps]]
 operation = "Query"

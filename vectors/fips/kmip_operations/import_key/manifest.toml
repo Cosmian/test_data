@@ -1,6 +1,5 @@
 name = "Import Symmetric Key"
 description = "Imports an AES-256 key with explicit UID, gets it, revokes, and destroys"
-non_fips = true
 
 [[steps]]
 operation = "Import"

@@ -1,6 +1,5 @@
 name = "HMAC-SHA256 Compute and Verify"
 description = "Creates an HMAC key, computes a MAC, verifies it, then verifies an invalid MAC fails"
-non_fips = true
 
 [[steps]]
 operation = "Create"

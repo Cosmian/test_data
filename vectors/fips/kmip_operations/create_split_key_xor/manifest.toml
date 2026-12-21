@@ -6,7 +6,6 @@ object is a SymmetricKey.
 """
 
 # Uses the default SQLite backend (single user, no cert auth required).
-non_fips = true
 
 [[steps]]
 operation      = "Create"

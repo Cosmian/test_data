@@ -1,6 +1,5 @@
 name = "AES-256-ECB Encrypt and Decrypt"
 description = "Creates an AES-256 symmetric key, encrypts block-aligned data with AES-ECB (no padding, no nonce), then decrypts and verifies"
-non_fips = true
 
 [[steps]]
 operation = "Create"

@@ -1,6 +1,5 @@
 name = "Locate by Attributes"
 description = "Creates two AES keys with distinct names, then locates them by ObjectType and Name"
-non_fips = true
 
 [[steps]]
 operation = "Create"

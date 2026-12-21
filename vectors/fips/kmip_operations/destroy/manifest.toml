@@ -1,6 +1,5 @@
 name = "Destroy Key Lifecycle"
 description = "Creates a symmetric key, destroys it, then verifies Get fails"
-non_fips = true
 
 [[steps]]
 operation = "Create"

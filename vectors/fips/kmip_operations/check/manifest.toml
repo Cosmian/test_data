@@ -1,6 +1,5 @@
 name = "Check Key State"
 description = "Creates a key, checks its usage mask, activates it, checks again"
-non_fips = true
 
 [[steps]]
 operation = "Create"

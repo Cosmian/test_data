@@ -1,6 +1,5 @@
 name = "AES-128-CBC Encrypt and Decrypt"
 description = "Creates an AES-128 symmetric key, encrypts data with AES-CBC (PKCS5 padding), then decrypts and verifies"
-non_fips = true
 
 [[steps]]
 operation = "Create"

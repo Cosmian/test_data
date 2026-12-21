@@ -1,6 +1,5 @@
 name = "AES-256 Create and Get"
 description = "Creates an AES-256 symmetric key and retrieves it via Get"
-non_fips = true
 
 [[steps]]
 operation = "Create"

@@ -1,6 +1,5 @@
 name = "Discover Versions"
 description = "Queries supported KMIP protocol versions from the server"
-non_fips = true
 
 [[steps]]
 operation = "DiscoverVersions"

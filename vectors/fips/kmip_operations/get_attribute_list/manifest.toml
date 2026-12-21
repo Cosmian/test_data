@@ -1,6 +1,5 @@
 name = "Get Attribute List"
 description = "Creates a key and retrieves the list of its attribute names"
-non_fips = true
 
 [[steps]]
 operation = "Create"

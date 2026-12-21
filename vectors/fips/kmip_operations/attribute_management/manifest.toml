@@ -1,6 +1,5 @@
 name = "Attribute Management Lifecycle"
 description = "Tests GetAttributes, SetAttribute, AddAttribute, DeleteAttribute, ModifyAttribute, GetAttributeList"
-non_fips = true
 
 [[steps]]
 operation = "Create"
