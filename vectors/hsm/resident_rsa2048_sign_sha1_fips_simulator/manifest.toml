@@ -11,6 +11,7 @@ requires_env = ["HSM_SLOT_ID"]
 backends = ["sqlite"]
 
 # Cleanup
+custom_test = true
 [[steps]]
 operation = "Destroy"
 request = "step3_destroy_sk.json"

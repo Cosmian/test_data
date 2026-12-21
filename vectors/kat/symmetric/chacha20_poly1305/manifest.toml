@@ -1,5 +1,6 @@
 name = "KAT: ChaCha20-Poly1305 (self-computed, key=0*32, nonce=0*12)"
 description = "Known-Answer Test: ChaCha20-Poly1305 with all-zero key and nonce"
+non_fips = true
 
 [[steps]]
 operation = "Import"
