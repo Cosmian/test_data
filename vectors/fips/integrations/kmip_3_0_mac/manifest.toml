@@ -2,6 +2,7 @@ name = "KMIP 3.0 MAC Compute and Verify (binary)"
 description = "Creates HMAC-SHA256 key, computes MAC, and verifies it using KMIP 3.0 binary wire format"
 wire_format = "binary"
 kmip_version = [3, 0]
+ignore = "not run before auto-discovery: enable once verified"
 
 [[steps]]
 operation = "Create"

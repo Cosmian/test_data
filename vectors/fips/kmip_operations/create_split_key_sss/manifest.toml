@@ -7,6 +7,8 @@ the reconstructed object is a SymmetricKey.
 """
 
 # Uses the default SQLite backend (single user, no cert auth required).
+ignore = "test vector data not yet generated — run with RECORD_VECTORS=1"
+non_fips = true
 
 [[steps]]
 operation      = "Create"

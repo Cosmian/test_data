@@ -5,6 +5,7 @@ and ReCertify with Offset=86400 (24h future) produces a PreActive certificate.
 """
 
 # ── Test 1: Offset=0 → Active ──
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

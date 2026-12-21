@@ -2,6 +2,7 @@ name = "ReKeyKeyPair Name Removed From Old"
 description = """
 Verifies that after ReKeyKeyPair, the old private key no longer has the Name attribute.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

@@ -1,5 +1,6 @@
 name = "Negative: Sign With Unsupported Hash Algorithm (MD5)"
 description = "Documents that RSA-PSS signing with MD5 succeeds in non-FIPS mode (OpenSSL allows MD5 in legacy mode)"
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

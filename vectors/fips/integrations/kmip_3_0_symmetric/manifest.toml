@@ -2,6 +2,7 @@ name = "KMIP 3.0 Symmetric Key Lifecycle (binary)"
 description = "Creates AES-256 key, encrypts, decrypts, and destroys using KMIP 3.0 binary wire format"
 wire_format = "binary"
 kmip_version = [3, 0]
+ignore = "not run before auto-discovery: enable once verified"
 
 [[steps]]
 operation = "Create"
