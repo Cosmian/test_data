@@ -1,5 +1,6 @@
 name = "KAT: multi-part AES-128-GCM Encrypt and Decrypt (CS-BC-M-GCM-3-21)"
 description = "KMIP 2.1 §6.1 multi-part Encrypt/Decrypt: the server keeps the GCM state under the Correlation Value; each part returns its ciphertext/plaintext and the tag comes with the final Encrypt part (OASIS CS-BC-M-GCM-3-21 values)"
+non_fips = true
 
 [[steps]]
 operation = "Import"

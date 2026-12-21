@@ -1,5 +1,6 @@
 name = "KAT: AES-128-GCM-SIV (RFC 8452 self-computed)"
 description = "Known-Answer Test: AES-128-GCM-SIV with fixed key and nonce; reference values computed from RFC 8452 implementation"
+non_fips = true
 
 [[steps]]
 operation = "Import"

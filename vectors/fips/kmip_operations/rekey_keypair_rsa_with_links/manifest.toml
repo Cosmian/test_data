@@ -3,6 +3,7 @@ description = """
 Verifies that ReKeyKeyPair on an RSA-2048 key pair properly sets \
 ReplacementObjectLink and ReplacedObjectLink.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"
