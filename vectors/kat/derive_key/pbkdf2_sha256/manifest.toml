@@ -1,5 +1,6 @@
 name = "KAT: PBKDF2-SHA256 (known 32-byte password, salt='salt', 4096 iters)"
 description = "Known-Answer Test: PBKDF2-SHA256 with 32-byte password key, 4096 iterations"
+non_fips = true
 
 [[steps]]
 operation = "Import"

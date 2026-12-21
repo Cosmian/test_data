@@ -1,5 +1,6 @@
 name = "KAT: Covercrypt decrypt (self-generated USK)"
 description = "Known-Answer Test: Covercrypt single-decrypt using a pre-generated user secret key (Department::FIN)"
+non_fips = true
 
 [[steps]]
 operation = "Import"

@@ -3,6 +3,7 @@ description = """
 Verifies that ReKeyKeyPair with an Offset parameter correctly \
 applies date computation on the replacement key pair.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

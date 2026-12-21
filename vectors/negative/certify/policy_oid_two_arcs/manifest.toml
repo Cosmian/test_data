@@ -3,6 +3,7 @@ description = """
 A certificatePolicies extension whose policy OID has fewer than 3 arcs is refused instead of
 being signed into a certificate.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

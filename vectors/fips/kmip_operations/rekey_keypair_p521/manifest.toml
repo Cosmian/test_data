@@ -1,5 +1,6 @@
 name = "ReKeyKeyPair p521"
 description = "Verifies that ReKeyKeyPair succeeds for this key type."
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

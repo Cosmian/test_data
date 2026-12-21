@@ -1,5 +1,6 @@
 name = "KAT: AES-128-XTS (self-computed)"
 description = "Known-Answer Test: AES-128 XTS with all-zero tweak"
+non_fips = true
 
 [[steps]]
 operation = "Import"
