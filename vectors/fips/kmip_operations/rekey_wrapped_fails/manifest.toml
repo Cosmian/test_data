@@ -10,6 +10,7 @@ The server cannot safely rekey a wrapped object.
 # to validate the wrapped-key check is wired in correctly.
 # The actual "wrapped key fails" negative test requires importing
 # a pre-wrapped key fixture.
+ignore = "not run before auto-discovery: enable once verified"
 
 [[steps]]
 operation = "Create"
