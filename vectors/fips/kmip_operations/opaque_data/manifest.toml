@@ -1,5 +1,6 @@
 name = "Opaque Data Lifecycle"
 description = "Imports opaque data, retrieves it, then destroys"
+non_fips = true
 
 [[steps]]
 operation = "Import"

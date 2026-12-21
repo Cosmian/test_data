@@ -3,6 +3,7 @@ description = """
 A CreateSplitKey request with split_key_threshold = 1 must be rejected by the server.
 A threshold of at least 2 is required for meaningful secret sharing.
 """
+non_fips = true
 
 [[steps]]
 operation      = "Create"

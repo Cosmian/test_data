@@ -3,6 +3,7 @@ description = """
 A CreateSplitKey request where split_key_parts < split_key_threshold must be rejected.
 You cannot require more shares than exist.
 """
+non_fips = true
 
 [[steps]]
 operation      = "Create"

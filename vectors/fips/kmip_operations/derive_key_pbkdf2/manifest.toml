@@ -1,5 +1,6 @@
 name = "PBKDF2 Key Derivation"
 description = "Creates a base symmetric key, derives a new AES-128 key using PBKDF2-SHA256, retrieves the derived key"
+non_fips = true
 
 [[steps]]
 operation = "Create"

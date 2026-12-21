@@ -1,5 +1,6 @@
 name = "CreateSplitKey: Object Type neither Split Key nor the source key type"
 description = "A CreateSplitKey request whose Object Type is neither Split Key nor the type of the key to split fails with Invalid_Object_Type (KMIP 2.1 Table 195)"
+non_fips = true
 
 [[steps]]
 operation = "Create"

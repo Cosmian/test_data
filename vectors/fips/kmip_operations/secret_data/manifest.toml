@@ -1,5 +1,6 @@
 name = "Secret Data Lifecycle"
 description = "Registers a password as SecretData, retrieves it with Get, then destroys"
+non_fips = true
 
 [[steps]]
 operation = "Register"

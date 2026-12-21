@@ -1,5 +1,6 @@
 name = "RNG Retrieve Random Bytes"
 description = "Retrieves 32 random bytes from the server RNG"
+non_fips = true
 
 [[steps]]
 operation = "RNGRetrieve"

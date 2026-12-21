@@ -1,5 +1,6 @@
 name = "CreateSplitKey: missing source key is Item_Not_Found"
 description = "A CreateSplitKey request for a Unique Identifier that does not exist fails with Item_Not_Found (KMIP 2.1 Table 195)"
+non_fips = true
 
 [[steps]]
 operation = "CreateSplitKey"

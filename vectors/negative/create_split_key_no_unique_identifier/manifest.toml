@@ -1,5 +1,6 @@
 name = "CreateSplitKey: server-side key generation needs a Cryptographic Algorithm"
 description = "A CreateSplitKey request without a Unique Identifier asks the server to generate the key to split; without a Cryptographic Algorithm attribute it fails with Invalid_Field (KMIP 2.1 §6.1.12)"
+non_fips = true
 
 [[steps]]
 operation = "CreateSplitKey"

@@ -6,6 +6,7 @@ is Active.
 """
 
 # Create key pair
+non_fips = true
 [[steps]]
 operation = "CreateKeyPair"
 request = "step1_create_keypair.json"

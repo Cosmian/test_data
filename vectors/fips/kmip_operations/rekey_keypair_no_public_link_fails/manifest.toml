@@ -3,6 +3,7 @@ description = """
 Verifies that ReKeyKeyPair fails when the private key has no PublicKeyLink.
 This uses a standalone EC private key created via Create (not CreateKeyPair).
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

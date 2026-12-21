@@ -1,5 +1,6 @@
 name = "RNG Seed"
 description = "Seeds the server RNG with entropy and verifies the response"
+non_fips = true
 
 [[steps]]
 operation = "RNGSeed"

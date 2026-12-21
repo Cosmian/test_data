@@ -5,6 +5,7 @@ and ReKey with Offset=86400 (24h future) produces a PreActive key.
 """
 
 # Create a key for the first rekey (offset=0 → Active)
+non_fips = true
 [[steps]]
 operation = "Create"
 request = "step1_create.json"

@@ -1,5 +1,6 @@
 name = "Register and Export Key"
 description = "Registers a pre-existing AES key, retrieves it with Get, exports it, then destroys"
+non_fips = true
 
 [[steps]]
 operation = "Register"

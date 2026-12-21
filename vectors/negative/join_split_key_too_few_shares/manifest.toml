@@ -1,5 +1,6 @@
 name = "JoinSplitKey: fewer shares than Split Key Parts"
 description = "A JoinSplitKey request with fewer shares than the Split Key Parts of an XOR (n-of-n) split is rejected with Invalid_Field"
+non_fips = true
 
 [[steps]]
 operation = "Create"

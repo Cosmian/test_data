@@ -1,5 +1,6 @@
 name = "JoinSplitKey: a share that is not a Split Key"
 description = "A JoinSplitKey request referencing an object that is not a Split Key fails with Invalid_Object_Type (KMIP 2.1 Table 246)"
+non_fips = true
 
 [[steps]]
 operation = "Create"

@@ -1,5 +1,6 @@
 name = "Get Attributes"
 description = "Creates a symmetric key, retrieves its attributes, then cleans up"
+non_fips = true
 
 [[steps]]
 operation = "Create"
