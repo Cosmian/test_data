@@ -7,7 +7,7 @@
         {
           "tag": "CryptographicAlgorithm",
           "type": "Enumeration",
-          "value": "ECDH"
+          "value": "ECDSA"
         },
         {
           "tag": "CryptographicDomainParameters",
@@ -23,11 +23,26 @@
           "tag": "KeyFormatType",
           "type": "Enumeration",
           "value": "ECPrivateKey"
-        },
+        }
+      ]
+    },
+    {
+      "tag": "PrivateKeyAttributes",
+      "value": [
         {
           "tag": "CryptographicUsageMask",
           "type": "Integer",
-          "value": 2097152
+          "value": 1060865
+        }
+      ]
+    },
+    {
+      "tag": "PublicKeyAttributes",
+      "value": [
+        {
+          "tag": "CryptographicUsageMask",
+          "type": "Integer",
+          "value": 1048578
         }
       ]
     }
