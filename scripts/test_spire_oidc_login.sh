@@ -27,7 +27,7 @@ echo "    JWKS: $JWKS_URI"
 KMS_HEALTH=$(curl -s -k "${KMS_URL}/health" 2>/dev/null || echo "failed")
 if [ "$KMS_HEALTH" == "failed" ]; then
   echo "❌ KMS server not responding on ${KMS_URL}"
-  echo "   Ensure: cargo run -p cosmian_kms_server --features non-fips,insecure -- -c test_data/configs/server/auth/spire_jwt_svid.toml"
+  echo "   Ensure: cargo run -p cosmian_kms_server --features non-fips,insecure -- -c test_configs/server/auth/spire_jwt_svid.toml"
   exit 1
 fi
 echo "[✓] KMS server healthy"

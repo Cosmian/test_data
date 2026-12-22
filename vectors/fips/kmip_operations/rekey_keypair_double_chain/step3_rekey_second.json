@@ -1,6 +1,0 @@
-{
-  "tag": "ReKeyKeyPair",
-  "value": [
-    {"tag": "PrivateKeyUniqueIdentifier", "type": "TextString", "value": "{{new_sk_1}}"}
-  ]
-}
