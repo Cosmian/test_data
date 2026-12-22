@@ -1,8 +1,0 @@
-{
-  "tag": "Locate",
-  "value": [
-    {"tag": "Attributes", "value": [
-      {"tag": "RotateName", "value": [{"tag": "RotateNameValue", "type": "TextString", "value": "test-keyset-locate-structured"}]}
-    ]}
-  ]
-}

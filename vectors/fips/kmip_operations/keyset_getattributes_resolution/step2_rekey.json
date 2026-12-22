@@ -1,6 +1,0 @@
-{
-  "tag": "ReKey",
-  "value": [
-    {"tag": "UniqueIdentifier", "type": "TextString", "value": "test-keyset-getattr"}
-  ]
-}
