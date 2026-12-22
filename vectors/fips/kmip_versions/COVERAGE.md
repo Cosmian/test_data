@@ -44,6 +44,11 @@ and `test_data/vectors/non-fips/`).
 | 30 | `derive_hkdf_sha256` | Derive | 6 | — | — | — | — | — | ✓ | ✓ |
 | 31 | `get_key_value_attributes` | Gen | 3–5 | ✓ | — | — | ✓ | ✓ | — | — |
 | 32 | `query_rngs` | Gen | 1 | — | — | — | ✓ | ✓ | ✓ | ✓ |
+| 33 | `json_underscore_enums` | JSON | 6 | — | — | — | — | — | — | ✓ |
+| 34 | `json_id_placeholder_enum` | JSON | 1 | — | — | — | — | — | — | ✓ |
+| 35 | `json_pkcs12_friendly_name` | JSON | 6 | — | — | — | — | — | — | ✓ |
+| 36 | `json_hex_tags` | JSON | 3 | — | — | — | — | — | — | ✓ |
+| 37 | `json_integer_uid_counts_get` | JSON | 5 | — | — | — | — | — | — | ✓ |
 
 > **Categories:** Gen = Generic lifecycle | Sym = Symmetric encrypt/decrypt | AsymS = Asymmetric sign/verify | AsymE = Asymmetric encrypt/decrypt | MAC | Hash | Derive
 > **St** = step count per vector (JSON request files)
