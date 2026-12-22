@@ -3,6 +3,7 @@ description = """
 Verifies that after ReKeyKeyPair, the old private key transitions to Deactivated
 state per KMIP §4.57 (Re-Key lifecycle transition 6).
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

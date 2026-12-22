@@ -1,5 +1,6 @@
 name = "KAT: AES-128-GCM (NIST SP 800-38D TC7)"
 description = "Known-Answer Test: AES-128 GCM with NIST SP 800-38D Test Case 7 parameters"
+non_fips = true
 
 [[steps]]
 operation = "Import"

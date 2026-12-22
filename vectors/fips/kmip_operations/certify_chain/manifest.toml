@@ -6,6 +6,7 @@ Creates a 3-level X.509 chain:
   3. Leaf keypair + cert signed by intermediate
   4. Validate the full chain (root + intermediate + leaf)
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

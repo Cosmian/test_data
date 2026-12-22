@@ -1,5 +1,6 @@
 name = "Negative (FIPS): Encrypt GCM With A Caller IV"
 description = "A FIPS build generates every AES-GCM IV inside the FIPS module (SP 800-38D 9.1, FIPS 140-3 IG C.H) and refuses an IV supplied by the caller"
+fips_only = true
 
 [[steps]]
 operation = "Create"

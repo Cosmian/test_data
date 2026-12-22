@@ -4,6 +4,7 @@ Verifies that ReKeyKeyPair on a revoked/deactivated private key succeeds. \
 Per KMIP §6.1.47, Wrong_Key_Lifecycle_State is NOT listed in the Re-Key Key Pair \
 error table, meaning Deactivated keys are eligible for rotation.
 """
+non_fips = true
 
 [[steps]]
 operation = "CreateKeyPair"

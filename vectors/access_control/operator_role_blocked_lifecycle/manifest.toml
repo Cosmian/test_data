@@ -1,6 +1,8 @@
 name = "Access Control: Operator blocked from lifecycle operations"
 description = "Operator role cannot perform lifecycle operations (Create, CreateKeyPair) without explicit Create grant."
 server_config = "test_data/configs/server/auth/cert_roles.toml"
+ignore = "test vector data not yet generated — run with RECORD_VECTORS=1"
+non_fips = true
 
 [identities.owner]
 client_cert = "test_data/certificates/client_server/owner/owner.client.acme.com.crt"
