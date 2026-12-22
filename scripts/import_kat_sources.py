@@ -8,7 +8,7 @@ Sources:
   - NIST ACVP-Server, C2SP Wycheproof and the NIST CAVP RSA zip, downloaded at pinned
     commits and verified against the SHA-256 in PINS (cached in --cache-dir).
 
-Output (default: test_data/vectors/kat/sources): one JSON file per primitive, listed in main().
+Output (default: test_vectors/kat/sources in Cosmian/kms): one JSON file per primitive, listed in main().
 Every record carries its `source`. Reruns are byte-identical. Standard library only.
 """
 
@@ -1022,7 +1022,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--openssl-tarball", default=os.path.join(repo, "resources", "tarballs", "openssl-3.1.2.tar.gz"))
     parser.add_argument("--cargo-registry", default=registries[0] if len(registries) == 1 else None)
-    parser.add_argument("--out", default=os.path.join(repo, "test_data", "vectors", "kat", "sources"))
+    parser.add_argument("--out", default=os.path.join(repo, "test_vectors", "kat", "sources"))
     parser.add_argument("--cache-dir", default=os.path.join(repo, "target", "kat_downloads"))
     args = parser.parse_args()
 
