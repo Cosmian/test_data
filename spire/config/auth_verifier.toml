@@ -33,3 +33,10 @@ jwt_ec_public_key  = "test_data/spire/certs/jwt.pub.pem"
 [database_params]
 backend        = "sqlite"
 connection_url = "sqlite:///tmp/auth-verifier-spire-test.db"
+
+# ── Bootstrap super admin ──────────────────────────────────────────────────────
+# `admin` of realm "_", created on the first start. Authentication 0.6.0 has no
+# default password and refuses `change_me`. Public test value, the ADMIN_PASS of
+# the spire tasks and setup scripts.
+[bootstrap_admin]
+password = "kms-test-admin-password"

@@ -17,7 +17,8 @@
 #   VAULT_ADDR        -- KMS base URL; default: https://localhost:9998
 #   VAULT_CACERT      -- path to CA cert; default: test_data/spire/certs/ca.crt
 #   ADMIN_USER        -- auth-verifier admin username; default: admin
-#   ADMIN_PASS        -- auth-verifier admin password; default: change_me
+#   ADMIN_PASS        -- auth-verifier admin password ([bootstrap_admin] of
+#                        config/auth_verifier.toml); default: kms-test-admin-password
 #   CKMS_BIN          -- path to the ckms binary (required for admin AppRole ops)
 #   CKMS_CONF         -- ckms client config path (KMS conf; required)
 #   SECRETS_ENV_FILE  -- output file path; default: /tmp/spire-secrets.env
@@ -29,7 +30,7 @@ VAULT_ADDR="${VAULT_ADDR:-https://localhost:9998}"
 VAULT_CACERT="${VAULT_CACERT:-test_data/spire/certs/ca.crt}"
 
 ADMIN_USER="${ADMIN_USER:-admin}"
-ADMIN_PASS="${ADMIN_PASS:-change_me}"
+ADMIN_PASS="${ADMIN_PASS:-kms-test-admin-password}"
 
 SECRETS_ENV_FILE="${SECRETS_ENV_FILE:-/tmp/spire-secrets.env}"
 

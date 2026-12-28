@@ -12,7 +12,7 @@ set -euo pipefail
 : "${AUTH_URL:=https://kms.example.com:8443}"
 : "${KMS_URL:=https://kms.example.com}"
 : "${ADMIN_USER:=admin}"
-: "${ADMIN_PASSWORD:=change_me}"
+: "${ADMIN_PASSWORD:=kms-test-admin-password}"
 : "${ROLE_NAME:=${1:-spire-prod}}"
 : "${AUTH_CA:=auth-ca.pem}"
 : "${COOKIE_JAR:=/tmp/auth-admin-cookies.txt}"
